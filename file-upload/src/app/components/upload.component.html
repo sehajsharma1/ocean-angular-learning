@@ -1,0 +1,39 @@
+<div class="page">
+  <div class="card">
+
+    <h2>📤 Upload File</h2>
+
+    <!-- Hidden input -->
+    <input #fileInput type="file" (change)="onSelect($event)" hidden>
+
+    <!-- Upload Box -->
+    <div class="upload-box" (click)="fileInput.click()">
+      <div class="icon">☁️</div>
+      <p class="upload-text">
+        Drag & Drop or <span>Browse File</span>
+      </p>
+      <small>Max file size: 50GB</small>
+    </div>
+
+    <!-- File name -->
+    @if (file) {
+      <div class="file-preview">
+        📄 {{ file.name }}
+      </div>
+    }
+
+    <!-- Upload Button -->
+    <button class="upload-btn" (click)="upload()" [disabled]="!file">
+      🚀 Upload File
+    </button>
+
+    <!-- Progress -->
+    @if (progress > 0) {
+      <div class="progress-wrapper">
+        <div class="progress-bar" [style.width.%]="progress"></div>
+      </div>
+      <p class="progress-text">{{ progress }}%</p>
+    }
+
+  </div>
+</div>
